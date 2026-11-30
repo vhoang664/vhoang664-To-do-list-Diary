@@ -1,0 +1,15 @@
+# Hệ điều hành
+.DS_Store
+Thumbs.db
+
+# Trình soạn thảo
+.vscode/
+.idea/
+
+# Node (nếu sau này bạn thêm công cụ build)
+node_modules/
+npm-debug.log*
+
+# File tạm
+*.log
+*.tmp

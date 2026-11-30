@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Việc & Nhật ký</title>
+  <meta name="description" content="Ứng dụng web đơn giản để quản lý việc cần làm và viết nhật ký mỗi ngày. Dữ liệu lưu ngay trong trình duyệt.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>✅</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="app-header">
+      <div>
+        <h1>Việc & Nhật ký</h1>
+        <p class="sub">Ghi việc cần làm, viết vài dòng mỗi ngày.</p>
+      </div>
+      <button type="button" id="theme-toggle" class="btn link" aria-pressed="false">Giao diện tối</button>
+    </header>
+
+    <nav class="tabs" role="tablist" aria-label="Chọn chức năng">
+      <button type="button" role="tab" class="tab" id="tab-tasks" data-view="tasks" aria-selected="true" aria-controls="view-tasks">Công việc</button>
+      <button type="button" role="tab" class="tab" id="tab-journal" data-view="journal" aria-selected="false" aria-controls="view-journal">Nhật ký</button>
+    </nav>
+
+    <main>
+      <!-- CÔNG VIỆC -->
+      <section id="view-tasks" class="panel" role="tabpanel" aria-labelledby="tab-tasks">
+        <form id="task-form" class="form" autocomplete="off">
+          <div class="row">
+            <input id="task-title" class="input grow" type="text" maxlength="200" required
+                   placeholder="Việc cần làm…" aria-label="Tên công việc">
+            <button type="submit" id="task-submit" class="btn primary">Thêm việc</button>
+          </div>
+          <div class="row">
+            <label class="field">Ưu tiên
+              <select id="task-priority" class="input">
+                <option value="high">Cao</option>
+                <option value="medium" selected>Vừa</option>
+                <option value="low">Thấp</option>
+              </select>
+            </label>
+            <label class="field">Hạn
+              <input id="task-due" class="input" type="date">
+            </label>
+            <button type="button" id="task-cancel" class="btn link" hidden>Hủy sửa</button>
+          </div>
+        </form>
+
+        <div class="toolbar">
+          <div id="task-filters" class="chips" role="group" aria-label="Lọc công việc">
+            <button type="button" class="chip" data-filter="all" aria-pressed="true">Tất cả</button>
+            <button type="button" class="chip" data-filter="active" aria-pressed="false">Đang làm</button>
+            <button type="button" class="chip" data-filter="done" aria-pressed="false">Đã xong</button>
+          </div>
+          <input id="task-search" class="input search" type="search" placeholder="Tìm việc…" aria-label="Tìm công việc">
+        </div>
+
+        <div class="progress">
+          <div class="progress-line">
+            <span id="task-stats">Chưa có việc nào</span>
+            <button type="button" id="task-clear-done" class="btn link danger" hidden>Xóa các việc đã xong</button>
+          </div>
+          <div class="bar" aria-hidden="true"><div id="task-bar"></div></div>
+        </div>
+
+        <ul id="task-list" class="list"></ul>
+        <p id="task-empty" class="empty" hidden></p>
+      </section>
+
+      <!-- NHẬT KÝ -->
+      <section id="view-journal" class="panel" role="tabpanel" aria-labelledby="tab-journal" hidden>
+        <form id="journal-form" class="form" autocomplete="off">
+          <div class="row">
+            <label class="field">Ngày
+              <input id="journal-date" class="input" type="date" required>
+            </label>
+            <fieldset class="moods">
+              <legend class="sr-only">Tâm trạng hôm nay</legend>
+              <div id="mood-options" class="mood-options"></div>
+            </fieldset>
+          </div>
+          <textarea id="journal-text" class="input" rows="5" maxlength="5000" required
+                    placeholder="Hôm nay bạn đã làm gì, học được gì?" aria-label="Nội dung nhật ký"></textarea>
+          <div class="row">
+            <button type="submit" id="journal-submit" class="btn primary">Lưu nhật ký</button>
+            <button type="button" id="journal-cancel" class="btn link" hidden>Hủy sửa</button>
+          </div>
+        </form>
+
+        <div class="toolbar">
+          <span id="journal-count" class="count">0 bài viết</span>
+          <input id="journal-search" class="input search" type="search" placeholder="Tìm trong nhật ký…" aria-label="Tìm trong nhật ký">
+        </div>
+
+        <ul id="journal-list" class="list"></ul>
+        <p id="journal-empty" class="empty" hidden></p>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <span>Dữ liệu chỉ lưu trong trình duyệt của bạn.</span>
+      <button type="button" id="export-btn" class="btn link">Xuất dữ liệu</button>
+      <button type="button" id="import-btn" class="btn link">Nhập dữ liệu</button>
+      <input type="file" id="import-file" accept="application/json,.json" hidden>
+      <span id="status" class="status" role="status" aria-live="polite"></span>
+    </footer>
+  </div>
+
+  <script src="js/utils.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/tasks.js"></script>
+  <script src="js/journal.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
