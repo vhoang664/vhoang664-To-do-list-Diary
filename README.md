@@ -6,7 +6,6 @@
 ![Ảnh minh họa](screenshot.png)
 -->
 
-**Dùng thử ngay:** https://TEN-GITHUB-CUA-BAN.github.io/viec-va-nhat-ky/
 
 ## Tính năng
 
